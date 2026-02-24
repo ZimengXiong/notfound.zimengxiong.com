@@ -1,10 +1,43 @@
 const alpacasContainer = document.querySelector('.alpacas');
 const field = document.querySelector('.field');
+const homeButton = document.querySelector('.home-button');
 const numAlpacas = 45;
 const numPlants = 80;
 
 const plants = ['🌾', '🌿', '🌱', '🌼', '🌻', '🪨', '🍄'];
 const alpacaVariants = ['🦙', '🦙', '🦙', '🦙', '🦙', '🦙', '🐑', '🦙', '🦙', '🦙'];
+
+function getApexHost(hostname) {
+    if (!hostname || hostname === 'localhost') {
+        return hostname;
+    }
+
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.includes(':')) {
+        return hostname;
+    }
+
+    const parts = hostname.split('.');
+    if (parts.length <= 2) {
+        return hostname;
+    }
+
+    const commonSecondLevelDomains = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac']);
+    const tld = parts[parts.length - 1];
+    const sld = parts[parts.length - 2];
+    const useThreeParts = tld.length === 2 && commonSecondLevelDomains.has(sld) && parts.length >= 3;
+
+    return parts.slice(useThreeParts ? -3 : -2).join('.');
+}
+
+if (homeButton) {
+    const apexHost = getApexHost(window.location.hostname);
+    if (apexHost) {
+        const port = window.location.port ? `:${window.location.port}` : '';
+        homeButton.href = `${window.location.protocol}//${apexHost}${port}/`;
+    } else {
+        homeButton.href = '/';
+    }
+}
 
 for (let i = 0; i < numPlants; i++) {
     const plant = document.createElement('div');
