@@ -1,6 +1,7 @@
 const alpacasContainer = document.querySelector('.alpacas');
 const field = document.querySelector('.field');
 const homeButton = document.querySelector('.home-button');
+const cloudsContainer = document.querySelector('.clouds');
 const numAlpacas = 45;
 const numPlants = 80;
 
@@ -29,13 +30,36 @@ function getApexHost(hostname) {
     return parts.slice(useThreeParts ? -3 : -2).join('.');
 }
 
-if (homeButton) {
+function getApexHomeUrl() {
     const apexHost = getApexHost(window.location.hostname);
-    if (apexHost) {
-        const port = window.location.port ? `:${window.location.port}` : '';
-        homeButton.href = `${window.location.protocol}//${apexHost}${port}/`;
-    } else {
-        homeButton.href = '/';
+    if (!apexHost) {
+        return '/';
+    }
+
+    const port = window.location.port ? `:${window.location.port}` : '';
+    return `${window.location.protocol}//${apexHost}${port}/`;
+}
+
+if (homeButton) {
+    homeButton.href = getApexHomeUrl();
+    homeButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        window.location.assign(getApexHomeUrl());
+    });
+}
+
+if (cloudsContainer) {
+    const numClouds = Math.floor(Math.random() * 5) + 4;
+    for (let i = 0; i < numClouds; i++) {
+        const cloud = document.createElement('div');
+        cloud.classList.add('cloud');
+        cloud.style.top = `${Math.random() * 28 + 2}%`;
+        cloud.style.left = `${Math.random() * 100}%`;
+        cloud.style.width = `${Math.random() * 80 + 80}px`;
+        cloud.style.height = `${Math.random() * 16 + 24}px`;
+        cloud.style.animationDuration = `${Math.random() * 30 + 30}s`;
+        cloud.style.animationDelay = `${Math.random() * -60}s`;
+        cloudsContainer.appendChild(cloud);
     }
 }
 
