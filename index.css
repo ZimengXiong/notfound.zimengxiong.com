@@ -1,0 +1,258 @@
+:root {
+    --bg-sky-light: #9ad5ff;
+    --bg-sky-dark: #6ebbf5;
+    --text-primary: #1e3a5f;
+    --text-secondary: #4b6a90;
+    --field-color-1: #5ac464;
+    --field-color-2: #8ce366;
+    --field-color-3: #4cab4c;
+    --btn-bg: #ff6b6b;
+    --btn-hover: #ff4747;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #0000AA;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sky {
+    display: none;
+}
+
+.content {
+    text-align: left;
+    margin-top: 12vh;
+    z-index: 200;
+    background: #ffffff;
+    padding: 2rem 3rem;
+    border: 1px solid #000;
+    max-width: 650px;
+    width: 90%;
+    border-radius: 0;
+}
+
+.error-code {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0 0 1rem 0;
+    line-height: 1;
+    color: #000;
+}
+
+.error-message {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    color: #000;
+}
+
+.error-details {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: #000;
+    margin-bottom: 2.5rem;
+}
+
+.home-button {
+    background: none;
+    color: #0000ee;
+    border: none;
+    padding: 0;
+    font-size: 1.2rem;
+    font-family: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.home-button:hover {
+    color: #551a8b;
+}
+
+.home-button:active {
+    color: #ff0000;
+}
+
+.clouds .cloud {
+    position: absolute;
+    background: #ffffff;
+    width: 100px;
+    height: 30px;
+    border: 2px solid #000;
+    z-index: 1;
+    animation: drift linear infinite;
+}
+
+.clouds .cloud::before {
+    content: "";
+    position: absolute;
+    background: #ffffff;
+    width: 50px;
+    height: 20px;
+    top: -22px;
+    left: 20px;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-right: 2px solid #000;
+}
+
+.clouds .cloud::after {
+    content: "";
+    position: absolute;
+    background: #ffffff;
+    width: 50px;
+    height: 4px;
+    top: -2px;
+    left: 22px;
+}
+
+@keyframes drift {
+    0% {
+        transform: translateX(-20vw);
+    }
+
+    100% {
+        transform: translateX(110vw);
+    }
+}
+
+.field {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 40vh;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.grass-layer {
+    position: absolute;
+    bottom: 0;
+    width: 100vw;
+}
+
+.bg-grass {
+    height: 150%;
+    bottom: -50%;
+    background: #008000;
+    border-top: 2px solid #000;
+    transform: skewY(5deg);
+    transform-origin: left top;
+}
+
+.fg-grass {
+    height: 120%;
+    bottom: -20%;
+    background: #32CD32;
+    border-top: 2px solid #000;
+    transform: skewY(-3deg);
+    transform-origin: right top;
+}
+
+.plant {
+    position: absolute;
+    user-select: none;
+    font-family: "SerenityOS Emoji", sans-serif;
+}
+
+.alpacas {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    pointer-events: none;
+}
+
+.alpaca {
+    position: absolute;
+    font-size: 3.5rem;
+    animation: wander linear infinite alternate;
+    transition: transform 0.5s;
+}
+
+.alpaca-container {
+    display: inline-block;
+    position: relative;
+    transform-origin: center;
+}
+
+.alpaca-inner {
+    display: inline-block;
+    animation: graze ease-in-out infinite;
+    transform-origin: bottom center;
+    font-family: "SerenityOS Emoji", sans-serif;
+}
+
+.sweat {
+    position: absolute;
+    top: 5px;
+    right: -10px;
+    font-size: 1rem;
+    font-family: "SerenityOS Emoji", sans-serif;
+    animation: sweat-drop 3s infinite;
+}
+
+@keyframes sweat-drop {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(5px);
+    }
+
+    30% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+}
+
+@keyframes wander {
+    0% {
+        transform: translateX(-30px);
+    }
+
+    100% {
+        transform: translateX(30px);
+    }
+}
+
+@keyframes graze {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    15% {
+        transform: rotate(35deg) translateY(8px);
+    }
+
+    30% {
+        transform: rotate(35deg) translateY(8px);
+    }
+
+    35% {
+        transform: rotate(30deg) translateY(6px);
+    }
+
+    40% {
+        transform: rotate(35deg) translateY(8px);
+    }
+
+    60% {
+        transform: rotate(0deg);
+    }
+}
